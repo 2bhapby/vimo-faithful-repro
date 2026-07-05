@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+.gemini_key
+data/
