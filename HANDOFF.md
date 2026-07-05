@@ -81,12 +81,15 @@ git clone https://github.com/timothybrooks/instruct-pix2pix
 cd instruct-pix2pix
 ```
 
-### 4b. The faithful STR dataset (HuggingFace)
+### 4b. The faithful STR dataset (HuggingFace) — download tarballs and extract
 ```bash
-# train set (~1–2 GB: ~9.6K STR pairs)
-huggingface-cli download insagur/vimo-str-androidcontrol --repo-type dataset --local-dir data/vimo-str
+mkdir -p data
+# train set (~1–2 GB: ~9.6K STR pairs), packed as a tarball (29K small files -> 1 file)
+huggingface-cli download insagur/vimo-str-androidcontrol vimo-str.tar.gz --repo-type dataset --local-dir data/
+tar xzf data/vimo-str.tar.gz -C data/            # -> data/vimo-str/
 # held-out set for eval (from ViMo test epids)
-huggingface-cli download insagur/vimo-str-androidcontrol-heldout --repo-type dataset --local-dir data/vimo-str-heldout
+huggingface-cli download insagur/vimo-str-androidcontrol-heldout vimo-str-heldout.tar.gz --repo-type dataset --local-dir data/
+tar xzf data/vimo-str-heldout.tar.gz -C data/    # -> data/vimo-str-heldout/
 ```
 Layout (original IP2P `EditDataset`):
 ```
